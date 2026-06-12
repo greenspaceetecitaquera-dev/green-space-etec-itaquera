@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Space Pedidos</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../assets/IMG/logo-green-space.png" alt="Green Space">
+            </a>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="pedidos.html">Meus Pedidos</a></li>
+            </ul>
+        </nav>
+
+        <div class="auth-buttons">
+            <a href="../pages/cadastro.html" id="btn-login-auth" class="btn-login">Login/Cadastro</a>
+        
+            <div id="user-info" style="display: none; align-items: center; gap: 15px;">
+                <span id="user-name" style="color: #2e7d32; font-weight: 600;"></span>
+                <button id="btn-logout" style="background: none; border: 1px solid #ccc; cursor: pointer; padding: 5px 10px; border-radius: 5px;">Sair</button>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="container pedidos-page">
+        <h2>Meus Pedidos 📦</h2>
+        <div id="lista-pedidos" class="pedidos-container">
+            <p class="loading-msg">Carregando seu histórico...</p>
+        </div>
+    </main>
+
+    <script type="module">
+
+// ///////////////////////////////////////////////////
+import { auth, db } from "../js/config/firebase-config.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+import { ref, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+import { showToast } from "../js/components/toast.js";
+
+
+const listaContainer = document.getElementById("lista-pedidos");
+const btnLoginAuth = document.getElementById('btn-login-auth');
+const userInfo = document.getElementById('user-info');
+const userNameSpan = document.getElementById('user-name');
+const btnLogout = document.getElementById('btn-logout');
+
+if (btnLogout) {
+    btnLogout.addEventListener('click', () => {
+        signOut(auth).then(() => {
+            showToast("Você saiu da conta com sucesso! 🌿", "info");
+            setTimeout(() => { window.location.href = "../index.html"; }, 1500);
+        });
+    });
+}
+
+onAuthStateChanged(auth, (user) => {
+    if (!user) {
+        showToast("Você precisa estar logado para ver seus pedidos.", "error");
+        setTimeout(() => { window.location.href = "../pages/cadastro.html"; }, 1500);
+        return;
+    }
+
+    // UI de login
+    if (btnLoginAuth) btnLoginAuth.style.display = 'none';
+    if (userInfo) userInfo.style.display = 'flex';
+    if (userNameSpan) {
+        userNameSpan.replaceChildren();
+        const link = document.createElement('a');
+        link.href = "perfil.html";
+        link.style.color = "inherit";
+        link.style.textDecoration = "none";
+        link.title = "Acessar Meu Perfil";
+        link.textContent = `Olá, ${user.displayName || user.email.split('@')[0]}`;
+        userNameSpan.appendChild(link);
+    }
+
+    // Carrega pedidos
+    const pedidosRef = ref(db, `pedidos/${user.uid}`);
+    onValue(pedidosRef, (snapshot) => {
+        if (snapshot.exists()) {
+            renderizarPedidos(snapshot.val());
+        } else {
+            listaContainer.replaceChildren();
+            const pEmpty = document.createElement('p');
+            pEmpty.textContent = "Você ainda não realizou compras. 🌿";
+            listaContainer.appendChild(pEmpty);
+        }
+    });
+});
+
+function renderizarPedidos(pedidosObjeto) {
+    listaContainer.replaceChildren();
+    const listaIds = Object.keys(pedidosObjeto).reverse();
+
+    listaIds.forEach(id => {
+        const pedido = pedidosObjeto[id];
+        
+        const cardDiv = document.createElement('div');
+        cardDiv.className = 'pedido-card';
+
+        const headerDiv = document.createElement('div');
+        headerDiv.className = 'pedido-header';
+
+        const strongSpan = document.createElement('span');
+        const strongTag = document.createElement('strong');
+        strongTag.textContent = 'Pedido:';
+        strongSpan.appendChild(strongTag);
+        strongSpan.appendChild(document.createTextNode(` #${id.substring(1, 8)}`));
+
+        const dataSpan = document.createElement('span');
+        dataSpan.className = 'pedido-data';
+        dataSpan.textContent = pedido.data;
+
+        headerDiv.appendChild(strongSpan);
+        headerDiv.appendChild(dataSpan);
+
+        const itensDiv = document.createElement('div');
+        itensDiv.className = 'pedido-itens';
+
+        pedido.itens.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = `${item.nome} - R$ ${item.preco.toFixed(2)}`;
+            itensDiv.appendChild(li);
+        });
+
+        const footerDiv = document.createElement('div');
+        footerDiv.className = 'pedido-footer';
+
+        const pgtoSpan = document.createElement('span');
+        pgtoSpan.textContent = `Pagamento: ${pedido.metodoPagamento}`;
+
+        const totalSpan = document.createElement('span');
+        totalSpan.className = 'pedido-total';
+        totalSpan.textContent = `Total: R$ ${pedido.total.toFixed(2)}`;
+
+        footerDiv.appendChild(pgtoSpan);
+        footerDiv.appendChild(totalSpan);
+
+        cardDiv.appendChild(headerDiv);
+        cardDiv.appendChild(itensDiv);
+        cardDiv.appendChild(footerDiv);
+
+        listaContainer.appendChild(cardDiv);
+    });
+}
+    </script>
+
+
+    <script src="../js/components/chat-suporte.js"></script>
+</body>
+</html>

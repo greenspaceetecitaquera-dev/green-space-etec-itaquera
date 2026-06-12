@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Horta - Dashboard IoT</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Header Principal -->
+    <header class="main-header">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../assets/IMG/logo-green-space.png" alt="Green Space">
+            </a>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="../pages/dashboard.html" class="active">Minha Horta</a></li>
+                <li><a href="../pages/pedidos.html">Meus Pedidos</a></li>
+                <li><a href="perfil.html">Meu Perfil</a></li>
+            </ul>
+        </nav>
+
+        <div class="auth-buttons">
+            <div id="user-info" style="display: none; align-items: center; gap: 15px;">
+                <span id="user-name" style="color: #2e7d32; font-weight: 600;"></span>
+                <button id="btn-logout" style="background: none; border: 1px solid #ccc; cursor: pointer; padding: 5px 10px; border-radius: 5px;">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo do Dashboard -->
+    <main class="dashboard-container">
+        
+        <div class="dashboard-header">
+            <h1 class="dashboard-title"><i class="fa-solid fa-leaf"></i> Minha Horta Inteligente</h1>
+            <div id="status-geral" class="status-badge healthy">
+                <i class="fa-solid fa-spinner fa-spin"></i> <span>Conectando aos sensores...</span>
+            </div>
+        </div>
+
+        <!-- Cards em Tempo Real -->
+        <div class="sensor-grid">
+            <div class="sensor-card">
+                <div class="sensor-icon icon-umidade"><i class="fa-solid fa-droplet"></i></div>
+                <div class="sensor-info">
+                    <h4>Umidade do Solo</h4>
+                    <div class="sensor-value" id="val-umidade">--%</div>
+                </div>
+            </div>
+            
+            <div class="sensor-card">
+                <div class="sensor-icon icon-temp"><i class="fa-solid fa-temperature-half"></i></div>
+                <div class="sensor-info">
+                    <h4>Temperatura</h4>
+                    <div class="sensor-value" id="val-temp">--°C</div>
+                </div>
+            </div>
+            
+            <div class="sensor-card">
+                <div class="sensor-icon icon-luz"><i class="fa-solid fa-sun"></i></div>
+                <div class="sensor-info">
+                    <h4>Luminosidade</h4>
+                    <div class="sensor-value" id="val-luz">--%</div>
+                </div>
+            </div>
+            
+            <div class="sensor-card">
+                <div class="sensor-icon icon-agua"><i class="fa-solid fa-water"></i></div>
+                <div class="sensor-info">
+                    <h4>Nível do Reservatório</h4>
+                    <div class="sensor-value" id="val-agua">--%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráficos Históricos -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3><i class="fa-solid fa-chart-line"></i> Histórico de Temperatura</h3>
+                <div class="chart-container">
+                    <canvas id="chartTemp"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3><i class="fa-solid fa-chart-bar"></i> Histórico de Umidade</h3>
+                <div class="chart-container">
+                    <canvas id="chartUmidade"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Calendário de Plantio -->
+        <div class="calendario-plantio">
+            <div class="calendario-header">
+                <h2><i class="fa-regular fa-calendar-days"></i> Calendário de Plantio</h2>
+                <p>Descubra a melhor época para cultivar cada planta na sua horta.</p>
+            </div>
+            <div class="meses-grid" id="meses-grid">
+                <!-- Gerado via JS -->
+            </div>
+            <div class="calendario-detalhes" id="calendario-detalhes" style="display: none;">
+                <h3 id="detalhe-mes-titulo">Mês</h3>
+                <div class="culturas-list" id="culturas-list">
+                    <!-- Gerado via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulador -->
+        <div class="simulation-toggle">
+            <button id="btn-toggle-sim" class="btn-simular"><i class="fa-solid fa-play"></i> Iniciar Simulação de Sensores</button>
+            <p style="font-size: 0.85rem; color: #888; margin-top: 8px;"><i class="fa-solid fa-circle-info"></i> Utilize este botão para gerar dados virtuais caso não tenha o hardware conectado via Wi-Fi.</p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="../assets/IMG/logo-green-space.png" alt="Green Space Logo" class="footer-logo">
+                <p>Transformando pequenos espaços em grandes refúgios verdes. Sua horta urbana a um clique de distância.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="../pages/dashboard.html">Minha Horta</a></li>
+                    <li><a href="../pages/pedidos.html">Meus Pedidos</a></li>
+                    <li><a href="../pages/perfil.html">Meu Perfil</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contato</h4>
+                <p><i class="fa-solid fa-envelope"></i> contato@greenspace.com.br</p>
+                <p><i class="fa-solid fa-whatsapp"></i> (11) 98765-4321</p>
+                <p><i class="fa-solid fa-location-dot"></i>R. Virgínia Ferni, 400 - Itaquera, SP</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Green Space - Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript -->
+    <script type="module">
+        import { auth, db } from "../js/config/firebase-config.js";
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+        import { ref, onValue, set } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+        import { showToast } from "../js/components/toast.js";
+
+        let usuarioAtual = null;
+        let simInterval = null;
+        
+        // Instâncias dos Gráficos Chart.js
+        let chartTempInst = null;
+        let chartUmidInst = null;
+
+        // 1. INICIALIZAR GRÁFICOS (Vazios)
+        function initCharts() {
+            const ctxTemp = document.getElementById('chartTemp').getContext('2d');
+            const ctxUmid = document.getElementById('chartUmidade').getContext('2d');
+
+            Chart.defaults.font.family = "'Poppins', sans-serif";
+
+            chartTempInst = new Chart(ctxTemp, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Temperatura (°C)',
+                        data: [],
+                        borderColor: '#c2185b',
+                        backgroundColor: 'rgba(194, 24, 91, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#c2185b'
+                    }]
+                },
+                options: { 
+                    responsive: true, 
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { suggestedMin: 10, suggestedMax: 40 } }
+                }
+            });
+
+            chartUmidInst = new Chart(ctxUmid, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Umidade (%)',
+                        data: [],
+                        backgroundColor: '#1976d2',
+                        borderRadius: 6
+                    }]
+                },
+                options: { 
+                    responsive: true, 
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { suggestedMin: 0, suggestedMax: 100 } }
+                }
+            });
+        }
+
+        // 2. ATUALIZAR GRÁFICOS COM DADOS DO FIREBASE
+        function updateCharts(historico) {
+            if (!historico) return;
+            // Pega apenas as últimas 10 leituras para não poluir o gráfico
+            const chaves = Object.keys(historico).slice(-10);
+            
+            const labels = [];
+            const dataTemp = [];
+            const dataUmid = [];
+
+            chaves.forEach(k => {
+                labels.push(historico[k].hora);
+                dataTemp.push(historico[k].temp);
+                dataUmid.push(historico[k].umidade);
+            });
+
+            chartTempInst.data.labels = labels;
+            chartTempInst.data.datasets[0].data = dataTemp;
+            chartTempInst.update();
+
+            chartUmidInst.data.labels = labels;
+            chartUmidInst.data.datasets[0].data = dataUmid;
+            chartUmidInst.update();
+        }
+
+        // 3. OUVIR SENSORES NO FIREBASE EM TEMPO REAL
+        function listenSensores(uid) {
+            const sensoresRef = ref(db, `sensores/${uid}/atual`);
+            const historicoRef = ref(db, `sensores/${uid}/historico`);
+
+            // Escuta valores atuais
+            onValue(sensoresRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    const dados = snapshot.val();
+                    document.getElementById('val-umidade').innerText = `${dados.umidade}%`;
+                    document.getElementById('val-temp').innerText = `${dados.temp}°C`;
+                    document.getElementById('val-luz').innerText = `${dados.luz}%`;
+                    document.getElementById('val-agua').innerText = `${dados.agua}%`;
+
+                    // Alertas Inteligentes
+                    const statusBadge = document.getElementById('status-geral');
+                    if (statusBadge) {
+                        statusBadge.replaceChildren();
+                        if (dados.umidade < 30 || dados.agua < 20) {
+                            statusBadge.className = 'status-badge warning';
+                            const icon = document.createElement('i');
+                            icon.className = 'fa-solid fa-triangle-exclamation';
+                            const span = document.createElement('span');
+                            span.textContent = ' Atenção Necessária';
+                            statusBadge.appendChild(icon);
+                            statusBadge.appendChild(span);
+                            
+                            // Exibe toast a cada alerta (cuidado para não flodar, em produção usariamos um debounce)
+                            if (dados.umidade < 30 && Math.random() > 0.8) showToast("Aviso: Umidade do solo está muito baixa!", "error");
+                            if (dados.agua < 20 && Math.random() > 0.8) showToast("Aviso: Reabasteça o reservatório de água!", "error");
+                        } else {
+                            statusBadge.className = 'status-badge healthy';
+                            const icon = document.createElement('i');
+                            icon.className = 'fa-solid fa-circle-check';
+                            const span = document.createElement('span');
+                            span.textContent = ' Horta Saudável';
+                            statusBadge.appendChild(icon);
+                            statusBadge.appendChild(span);
+                        }
+                    }
+                } else {
+                     const statusBadge = document.getElementById('status-geral');
+                     if (statusBadge) {
+                         statusBadge.replaceChildren();
+                         const icon = document.createElement('i');
+                         icon.className = 'fa-solid fa-satellite-dish';
+                         const span = document.createElement('span');
+                         span.textContent = ' Aguardando Sincronização...';
+                         statusBadge.appendChild(icon);
+                         statusBadge.appendChild(span);
+                         statusBadge.className = 'status-badge';
+                     }
+                }
+            });
+
+            // Escuta Histórico
+            onValue(historicoRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    updateCharts(snapshot.val());
+                }
+            });
+        }
+
+        // 4. AUTENTICAÇÃO E INICIALIZAÇÃO
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                usuarioAtual = user;
+                document.getElementById('user-info').style.display = 'flex';
+                const userNameEl = document.getElementById('user-name');
+                if (userNameEl) {
+                    userNameEl.replaceChildren();
+                    const link = document.createElement('a');
+                    link.href = 'perfil.html';
+                    link.style.color = 'inherit';
+                    link.style.textDecoration = 'none';
+                    link.title = 'Acessar Meu Perfil';
+                    link.textContent = `Olá, ${user.displayName || user.email.split('@')[0]}`;
+                    userNameEl.appendChild(link);
+                }
+                
+                initCharts();
+                listenSensores(user.uid);
+            } else {
+                showToast("Faça login para monitorar sua horta.", "error");
+                setTimeout(() => { window.location.href = "cadastro.html"; }, 1500);
+            }
+        });
+
+        // 5. BOTÃO SIMULADOR DE HARDWARE
+        const btnSimular = document.getElementById('btn-toggle-sim');
+        
+        btnSimular.addEventListener('click', () => {
+            if (!usuarioAtual) return;
+
+            if (simInterval) {
+                // Para a simulação
+                clearInterval(simInterval);
+                simInterval = null;
+                btnSimular.replaceChildren();
+                const icon = document.createElement('i');
+                icon.className = 'fa-solid fa-play';
+                btnSimular.appendChild(icon);
+                btnSimular.appendChild(document.createTextNode(' Iniciar Simulação de Sensores'));
+                btnSimular.style.background = 'var(--verde-claro)';
+                showToast("Simulação de sensores pausada.", "info");
+            } else {
+                // Inicia a simulação
+                btnSimular.replaceChildren();
+                const icon = document.createElement('i');
+                icon.className = 'fa-solid fa-stop';
+                btnSimular.appendChild(icon);
+                btnSimular.appendChild(document.createTextNode(' Parar Simulação'));
+                btnSimular.style.background = '#e53935'; // Vermelho para indicar parada
+                showToast("Simulação iniciada! Gerando dados...", "success");
+
+                // Envia dados falsos a cada 4 segundos
+                simInterval = setInterval(async () => {
+                    const umidade = Math.floor(Math.random() * (80 - 25 + 1)) + 25; 
+                    const temp = Math.floor(Math.random() * (35 - 15 + 1)) + 15; 
+                    const luz = Math.floor(Math.random() * (100 - 40 + 1)) + 40; 
+                    const agua = Math.floor(Math.random() * (100 - 15 + 1)) + 15; 
+                    
+                    const dados = { umidade, temp, luz, agua, timestamp: Date.now() };
+                    const dataObj = new Date();
+                    const horaFormatada = dataObj.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit', second:'2-digit'});
+
+                    // 1. Atualiza sensores atuais
+                    await set(ref(db, `sensores/${usuarioAtual.uid}/atual`), dados);
+
+                    // 2. Salva no histórico
+                    const histID = Date.now().toString();
+                    await set(ref(db, `sensores/${usuarioAtual.uid}/historico/${histID}`), {
+                        umidade, temp, hora: horaFormatada
+                    });
+
+                }, 4000);
+            }
+        });
+
+        // =======================================================
+        // 6. CALENDÁRIO DE PLANTIO (Lógica e Dados JSON)
+        // =======================================================
+        const meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+        const calendarioBD = {
+            "Jan": [{ nome: "Alface", icone: "fa-leaf", desc: "Prefere climas amenos. Evite sol muito forte o dia todo.", link: "../index.html#servicos" }, { nome: "Cenoura", icone: "fa-carrot", desc: "Solo profundo, sem pedras e bem fofo.", link: "../index.html#servicos" }],
+            "Fev": [{ nome: "Tomate Cereja", icone: "fa-apple-whole", desc: "Precisa de muita luz solar e apoio para crescer.", link: "../index.html#servicos" }, { nome: "Rabanete", icone: "fa-seedling", desc: "Crescimento super rápido! Colheita em 30 dias.", link: "../index.html#servicos" }],
+            "Mar": [{ nome: "Espinafre", icone: "fa-leaf", desc: "Ideal para meia-sombra. Rica em ferro.", link: "../index.html#servicos" }, { nome: "Cebolinha", icone: "fa-seedling", desc: "Planta muito resistente, exige pouca manutenção.", link: "../index.html#servicos" }],
+            "Abr": [{ nome: "Couve", icone: "fa-leaf", desc: "Ótima para o outono. Mantenha o solo sempre úmido.", link: "../index.html#servicos" }, { nome: "Beterraba", icone: "fa-carrot", desc: "Desenvolve-se bem no friozinho do outono.", link: "../index.html#servicos" }],
+            "Mai": [{ nome: "Ervilha", icone: "fa-seedling", desc: "Plante diretamente no local definitivo.", link: "../index.html#servicos" }],
+            "Jun": [{ nome: "Agrião", icone: "fa-leaf", desc: "Gosta de bastante água e climas mais frios.", link: "../index.html#servicos" }],
+            "Jul": [{ nome: "Salsinha", icone: "fa-seedling", desc: "Demora um pouco para germinar, tenha paciência.", link: "../index.html#servicos" }],
+            "Ago": [{ nome: "Manjericão", icone: "fa-leaf", desc: "Precisa de calor e muito sol. Ótimo aroma!", link: "../index.html#servicos" }],
+            "Set": [{ nome: "Pimentão", icone: "fa-pepper-hot", desc: "Plante as mudinhas quando a primavera começar.", link: "../index.html#servicos" }],
+            "Out": [{ nome: "Abobrinha", icone: "fa-seedling", desc: "Cresce muito rápido e precisa de bastante espaço.", link: "../index.html#servicos" }, { nome: "Hortelã", icone: "fa-leaf", desc: "Plante em vaso separado, pois suas raízes são invasivas.", link: "../index.html#servicos" }],
+            "Nov": [{ nome: "Melancia", icone: "fa-lemon", desc: "Requer bastante sol, água e muito espaço.", link: "../index.html#servicos" }],
+            "Dez": [{ nome: "Quiabo", icone: "fa-seedling", desc: "Adora o calor do verão e é muito fácil de cultivar.", link: "../index.html#servicos" }]
+        };
+
+        function inicializarCalendario() {
+            const grid = document.getElementById("meses-grid");
+            const detalhesContainer = document.getElementById("calendario-detalhes");
+            const tituloMes = document.getElementById("detalhe-mes-titulo");
+            const listaCulturas = document.getElementById("culturas-list");
+
+            meses.forEach(mes => {
+                const btn = document.createElement("div");
+                btn.className = "mes-btn";
+                btn.innerText = mes;
+                
+                // Mês atual como selecionado por padrão
+                const mesAtual = new Date().toLocaleString('pt-BR', { month: 'short' }).replace('.', '');
+                if (mes.toLowerCase() === mesAtual.toLowerCase()) {
+                    btn.classList.add("active");
+                    mostrarCulturas(mes);
+                }
+
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".mes-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    mostrarCulturas(mes);
+                });
+
+                grid.appendChild(btn);
+            });
+
+            function mostrarCulturas(mes) {
+                const culturas = calendarioBD[mes] || [];
+                
+                tituloMes.textContent = `Culturas para ${mes}`;
+                listaCulturas.replaceChildren();
+
+                if (culturas.length === 0) {
+                    const pEmpty = document.createElement('p');
+                    pEmpty.textContent = "Nenhuma cultura específica sugerida para este mês no momento.";
+                    listaCulturas.appendChild(pEmpty);
+                } else {
+                    culturas.forEach(c => {
+                        const itemDiv = document.createElement('div');
+                        itemDiv.className = 'cultura-item';
+
+                        const headerDiv = document.createElement('div');
+                        headerDiv.className = 'cultura-header';
+
+                        const icon = document.createElement('i');
+                        icon.className = `fa-solid ${c.icone}`;
+                        headerDiv.appendChild(icon);
+                        headerDiv.appendChild(document.createTextNode(` ${c.nome}`));
+
+                        const pDesc = document.createElement('p');
+                        pDesc.textContent = c.desc;
+
+                        const aLink = document.createElement('a');
+                        aLink.href = c.link;
+                        aLink.className = 'cultura-cta';
+                        aLink.textContent = 'Ver Kits Relacionados';
+
+                        itemDiv.appendChild(headerDiv);
+                        itemDiv.appendChild(pDesc);
+                        itemDiv.appendChild(aLink);
+
+                        listaCulturas.appendChild(itemDiv);
+                    });
+                }
+                detalhesContainer.style.display = "block";
+            }
+            
+        }
+
+        // Inicia o calendário logo ao carregar
+        inicializarCalendario();
+
+        // =======================================================
+        // 7. LOGOUT
+        // =======================================================
+        const btnLogout = document.getElementById('btn-logout');
+        if (btnLogout) {
+            btnLogout.addEventListener('click', () => {
+                signOut(auth).then(() => {
+                    showToast("Você saiu da conta com sucesso! 🌿", "info");
+                    setTimeout(() => { window.location.href = "../index.html"; }, 1500);
+                });
+            });
+        }
+    </script>
+    <script src="../js/components/chat-suporte.js"></script>
+</body>
+</html>

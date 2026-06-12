@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - Green Space</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+
+    <header class="main-header">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../assets/IMG/logo-green-space.png" alt="Green Space">
+            </a>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="../index.html">Início</a></li>
+            </ul>
+        </nav>
+
+        <div class="auth-buttons">
+            <a href="cadastro.html" id="btn-login-auth" class="btn-login">Login/Cadastro</a>
+        
+            <div id="user-info" style="display: none; align-items: center; gap: 15px;">
+                <span id="user-name" style="color: #2e7d32; font-weight: 600;"></span>
+                <button id="btn-logout" style="background: none; border: 1px solid #ccc; cursor: pointer; padding: 5px 10px; border-radius: 5px;">Sair</button>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="checkout-container">
+      <section class="checkout-box">
+        <h2>Dados de Entrega</h2>
+        <form id="checkout-form">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label>CEP</label>
+              <input type="text" id="cep" placeholder="00000-000" maxlength="9" inputmode="numeric" required />
+          </div>
+            <div class="form-group full-width">
+              <label>Endereço Completo</label>
+              <input type="text" id="endereco" required />
+            </div>
+            <div class="form-group">
+              <label>Número</label>
+              <input type="text" id="numero" required />
+            </div>
+            <div class="form-group">
+              <label>Cidade</label>
+              <input type="text" id="cidade" required />
+            </div>
+          </div>
+
+          <h2 style="margin-top: 30px">Forma de Pagamento</h2>
+          <div class="payment-methods" id="payment-methods">
+            <div class="payment-option active" data-method="cartao">
+              💳 Cartão
+            </div>
+            <div class="payment-option" data-method="pix">💸 PIX</div>
+            <div class="payment-option" data-method="boleto">📄 Boleto</div>
+          </div>
+        </form>
+      </section>
+
+      <aside class="checkout-box">
+        <h2>Resumo do Pedido</h2>
+        <div id="checkout-summary-list"></div>
+
+        <div
+          class="order-summary-item"
+          style="
+            margin-top: 20px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border-top: 2px solid #f0f0f0;
+            padding-top: 15px;
+          "
+        >
+          <span>Total</span>
+          <span id="checkout-total-price">R$ 0,00</span>
+        </div>
+        <button type="submit" form="checkout-form" class="btn-finish">
+          Finalizar Compra 🌿
+        </button>
+      </aside>
+    </main>
+
+
+    <!-------- JavaScript   --------->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+      (function () {
+        // SUBSTITUA PELO SEU PUBLIC KEY DO EMAILJS
+        emailjs.init("63g3LLYw7dcLdK1LZ");
+      })();
+    </script>
+
+    <script type="module">
+      import { auth, db } from "../js/config/firebase-config.js";
+      import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+      import { ref, set, get, remove, push } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+      import { showToast } from "../js/components/toast.js";
+      
+      let usuarioLogado = null;
+    
+      // --- MÁSCARA + VALIDAÇÃO DE CEP ---
+        const cepInput = document.getElementById("cep");
+
+        cepInput.addEventListener("input", (e) => {
+          // Máscara: formata enquanto digita
+          let value = e.target.value.replace(/\D/g, "");
+          if (value.length > 5) {
+            value = value.substring(0, 5) + "-" + value.substring(5, 8);
+          }
+          e.target.value = value;
+        });
+
+        cepInput.addEventListener("blur", async () => {
+          // "blur" dispara quando o usuário sai do campo
+          const cepLimpo = cepInput.value.replace(/\D/g, "");
+
+          // Só busca se tiver 8 dígitos
+          if (cepLimpo.length !== 8) return;
+
+          // Feedback visual enquanto busca
+          cepInput.style.borderColor = "#aaa";
+          cepInput.placeholder = "Buscando...";
+
+          try {
+            // FAZ A REQUISIÇÃO PARA A API
+            const response = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
+            const dados = await response.json();
+
+            // A ViaCEP retorna { erro: true } se o CEP não existir
+            if (dados.erro) {
+              cepInput.style.borderColor = "#d32f2f";
+              document.getElementById("endereco").value = "";
+              document.getElementById("cidade").value = "";
+              showToast("CEP não encontrado. Verifique o número digitado.", "error");
+              return;
+            }
+
+            // PREENCHE OS CAMPOS AUTOMATICAMENTE
+            document.getElementById("endereco").value = dados.logradouro || "";
+            document.getElementById("cidade").value = dados.localidade + " - " + dados.uf || "";
+
+            // Feedback visual de sucesso
+            cepInput.style.borderColor = "#2e7d32";
+
+            // Foca no campo número para o usuário completar
+            document.getElementById("numero").focus();
+
+          } catch (error) {
+            showToast("Erro ao buscar CEP. Verifique sua conexão.", "error");
+            cepInput.style.borderColor = "#d32f2f";
+          } finally {
+            cepInput.placeholder = "00000-000";
+          }
+        });
+    
+      // --- 1. MONITORAR LOGIN E CARREGAR ENDEREÇO ---
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          usuarioLogado = user;
+          const snapshot = await get(ref(db, `usuarios/${user.uid}/endereco`));
+          if (snapshot.exists()) {
+            const data = snapshot.val();
+            document.getElementById("cep").value = data.cep || "";
+            document.getElementById("endereco").value = data.rua || "";
+            document.getElementById("numero").value = data.numero || "";
+            document.getElementById("cidade").value = data.cidade || "";
+          }
+        } else {
+          showToast("Você precisa estar logado para finalizar a compra!", "error");
+          window.location.href = "cadastro.html";
+        }
+      });
+    
+      // --- 2. RESUMO DO CARRINHO ---
+      const itensSalvos = JSON.parse(localStorage.getItem("carrinho")) || [];
+      const container = document.getElementById("checkout-summary-list");
+      const totalElement = document.getElementById("checkout-total-price");
+      let total = 0;
+    
+      itensSalvos.forEach((item) => {
+        total += item.preco;
+        container.innerHTML += `
+          <div class="order-summary-item">
+              <span>${item.nome}</span>
+              <span>R$ ${item.preco.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</span>
+          </div>`;
+      });
+      totalElement.innerText = `R$ ${total.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`;
+    
+      // --- 3. SELEÇÃO DE PAGAMENTO ---
+      const options = document.querySelectorAll(".payment-option");
+      options.forEach((option) => {
+        option.addEventListener("click", () => {
+          options.forEach((opt) => opt.classList.remove("active"));
+          option.classList.add("active");
+        });
+      });
+    
+      // --- 4. FINALIZAR COMPRA ---
+        document.getElementById("checkout-form").onsubmit = async (e) => {
+          e.preventDefault();
+          if (!usuarioLogado) return;
+
+          const dadosEntrega = {
+            cep: document.getElementById("cep").value.replace(/\D/g, ""),
+            rua: document.getElementById("endereco").value,
+            numero: document.getElementById("numero").value,
+            cidade: document.getElementById("cidade").value
+          };
+
+          const botaoAtivo = document.querySelector(".payment-option.active");
+          const metodoAtivo = botaoAtivo ? botaoAtivo.innerText.trim() : "Não selecionado";
+
+          const novoPedido = {
+            cliente: usuarioLogado.displayName || usuarioLogado.email,
+            email: usuarioLogado.email,
+            itens: itensSalvos,
+            total: total,
+            metodoPagamento: metodoAtivo,
+            endereco: dadosEntrega,
+            data: new Date().toLocaleString("pt-BR")
+          };
+
+          const btnFinalizar = document.querySelector(".btn-finish");
+          btnFinalizar.disabled = true;
+          btnFinalizar.innerText = "Processando...";
+
+          try {
+            // A. SALVA NO FIREBASE
+            const pedidosRef = ref(db, 'pedidos/' + usuarioLogado.uid);
+            await push(pedidosRef, novoPedido);
+            await set(ref(db, `usuarios/${usuarioLogado.uid}/endereco`), dadosEntrega);
+
+            // B. ENVIA O E-MAIL
+            const templateParams = {
+              cliente: novoPedido.cliente,
+              email_cliente: novoPedido.email,
+              itens: itensSalvos.map(i => `${i.nome} - R$ ${i.preco.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`).join("\n"),
+              total: total.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }),
+              metodo: metodoAtivo,
+              rua: dadosEntrega.rua,
+              numero: dadosEntrega.numero,
+              cidade: dadosEntrega.cidade,
+              cep: dadosEntrega.cep
+            };
+
+            await emailjs.send('service_jllgkuv', 'template_utod53o', templateParams);
+
+            // C. LIMPA O CARRINHO
+            localStorage.removeItem("carrinho");
+            await remove(ref(db, 'carrinhos/' + usuarioLogado.uid));
+
+            showToast("Pedido confirmado! Resumo enviado para seu e-mail. 🌿", "success");
+            window.location.href = "../index.html";
+
+          } catch (error) {
+            console.error("Erro:", error);
+            showToast("Ocorreu um erro ao finalizar o pedido: " + error.message, "error");
+          } finally {
+            btnFinalizar.disabled = false;
+            btnFinalizar.innerText = "Finalizar Compra 🌿";
+          }
+        };
+    </script>
+    <script type="module" src="../js/app.js"></script>
+    <script src="../js/components/chat-suporte.js"></script>
+</body>
+</html>

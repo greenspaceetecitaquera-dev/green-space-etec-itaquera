@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - Green Space</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/perfil.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Principal -->
+    <header class="main-header">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../assets/IMG/logo-green-space.png" alt="Green Space">
+            </a>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="pedidos.html">Meus Pedidos</a></li>
+                <li><a href="perfil.html" class="active">Meu Perfil</a></li>
+            </ul>
+        </nav>
+
+        <div class="auth-buttons">
+            <div id="user-info" style="display: none; align-items: center; gap: 15px;">
+                <span id="user-name" style="color: #2e7d32; font-weight: 600;"></span>
+                <button id="btn-logout" style="background: none; border: 1px solid #ccc; cursor: pointer; padding: 5px 10px; border-radius: 5px;">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo do Perfil -->
+    <main class="perfil-container">
+        <div class="perfil-grid">
+            
+            <!-- Sidebar: Resumo do Usuário -->
+            <aside class="perfil-sidebar">
+                <div class="avatar-container">
+                    <img id="avatar-img" src="" alt="Avatar do Usuário">
+                    <label for="avatar-upload" class="avatar-edit-btn" title="Alterar Foto">
+                        <i class="fa-solid fa-camera"></i>
+                    </label>
+                    <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+                </div>
+                
+                <h3 id="display-name">Carregando...</h3>
+                <p id="display-email">carregando@email.com</p>
+
+                <div class="perfil-stats">
+                    <div class="stat-box">
+                        <i class="fa-solid fa-box"></i>
+                        <div>
+                            <span id="stat-pedidos">0</span>
+                            <small>Pedidos Totais</small>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                        <div>
+                            <span id="stat-gasto">R$ 0,00</span>
+                            <small>Total Gasto</small>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <div>
+                            <span id="stat-ultimo">-</span>
+                            <small>Último Pedido</small>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Área Principal: Formulários -->
+            <section class="perfil-content">
+                
+                <!-- Dados Pessoais -->
+                <div class="perfil-card">
+                    <h3><i class="fa-solid fa-user-pen"></i> Editar Dados Pessoais</h3>
+                    <form id="form-dados">
+                        <div class="form-group full-width">
+                            <label>Nome Completo</label>
+                            <input type="text" id="input-nome" placeholder="Seu nome completo" required>
+                        </div>
+                        <button type="submit" class="btn-main mt-2">Salvar Dados 🌿</button>
+                    </form>
+                </div>
+
+                <!-- Alterar Senha -->
+                <div class="perfil-card">
+                    <h3><i class="fa-solid fa-lock"></i> Alterar Senha</h3>
+                    <form id="form-senha">
+                        <div class="form-group full-width">
+                            <label>Nova Senha</label>
+                            <input type="password" id="input-senha" placeholder="Digite uma nova senha forte" required minlength="6">
+                        </div>
+                        <button type="submit" class="btn-main mt-2">Atualizar Senha 🔒</button>
+                    </form>
+                </div>
+
+                <!-- Endereço Salvo -->
+                <div class="perfil-card">
+                    <h3><i class="fa-solid fa-location-dot"></i> Endereço Principal</h3>
+                    <form id="form-endereco">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label>CEP</label>
+                                <input type="text" id="input-cep" maxlength="9" placeholder="00000-000" inputmode="numeric" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Cidade</label>
+                                <input type="text" id="input-cidade" placeholder="Ex: São Paulo - SP" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Logradouro / Rua</label>
+                                <input type="text" id="input-rua" placeholder="Ex: Avenida Paulista" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Número</label>
+                                <input type="text" id="input-numero" placeholder="Ex: 1000" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-main mt-2">Salvar Endereço 🏠</button>
+                    </form>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="../assets/IMG/logo-green-space.png" alt="Green Space Logo" class="footer-logo">
+                <p>Transformando pequenos espaços em grandes refúgios verdes. Sua horta urbana a um clique de distância.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="pedidos.html">Meus Pedidos</a></li>
+                    <li><a href="perfil.html">Meu Perfil</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contato</h4>
+                <p><i class="fa-solid fa-envelope"></i> contato@greenspace.com.br</p>
+                <p><i class="fa-solid fa-whatsapp"></i> (11) 98765-4321</p>
+                <p><i class="fa-solid fa-location-dot"></i>R. Virgínia Ferni, 400 - Itaquera, SP</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Green Space - Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript -->
+    <script type="module">
+        import { auth, db } from "../js/config/firebase-config.js";
+        import { onAuthStateChanged, signOut, updateProfile, updatePassword } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+        import { ref, get, set, update, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+        import { showToast } from "../js/components/toast.js";
+
+        let usuarioAtual = null;
+
+        // --- 1. CONTROLE DE SESSÃO ---
+        const btnLogout = document.getElementById('btn-logout');
+        if (btnLogout) {
+            btnLogout.addEventListener('click', () => {
+                signOut(auth).then(() => {
+                    showToast("Você saiu da conta com sucesso! 🌿", "info");
+                    setTimeout(() => { window.location.href = "../index.html"; }, 1500);
+                });
+            });
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                usuarioAtual = user;
+                
+                // Exibe Header
+                document.getElementById('user-info').style.display = 'flex';
+                document.getElementById('user-name').innerText = `Olá, ${user.displayName || user.email.split('@')[0]}`;
+                
+                // Exibe Dados Básicos
+                document.getElementById('display-name').innerText = user.displayName || "Cultivador Green Space";
+                document.getElementById('display-email').innerText = user.email;
+                document.getElementById('input-nome').value = user.displayName || "";
+
+                // Carrega Foto de Perfil
+                const avatarRef = ref(db, `usuarios/${user.uid}/fotoPerfil`);
+                const snapshotAvatar = await get(avatarRef);
+                if (snapshotAvatar.exists()) {
+                    document.getElementById('avatar-img').src = snapshotAvatar.val();
+                }
+
+                // Carrega Endereço
+                const enderecoRef = ref(db, `usuarios/${user.uid}/endereco`);
+                const snapshotEnd = await get(enderecoRef);
+                if (snapshotEnd.exists()) {
+                    const end = snapshotEnd.val();
+                    document.getElementById('input-cep').value = end.cep || "";
+                    document.getElementById('input-cidade').value = end.cidade || "";
+                    document.getElementById('input-rua').value = end.rua || "";
+                    document.getElementById('input-numero').value = end.numero || "";
+                }
+
+                // Carrega Histórico de Compras (Stats)
+                const pedidosRef = ref(db, `pedidos/${user.uid}`);
+                onValue(pedidosRef, (snapshot) => {
+                    if (snapshot.exists()) {
+                        const pedidos = snapshot.val();
+                        const ids = Object.keys(pedidos);
+                        
+                        let totalGasto = 0;
+                        let ultimoData = "-";
+                        
+                        ids.forEach(id => {
+                            const p = pedidos[id];
+                            totalGasto += p.total || 0;
+                        });
+                        
+                        if(ids.length > 0) {
+                            // Pegamos a data do último pedido registrado
+                            ultimoData = pedidos[ids[ids.length - 1]].data || "-";
+                        }
+                        
+                        document.getElementById('stat-pedidos').innerText = ids.length;
+                        document.getElementById('stat-gasto').innerText = `R$ ${totalGasto.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+                        document.getElementById('stat-ultimo').innerText = ultimoData.split(' ')[0] || ultimoData; // Pega só a data
+                    }
+                });
+
+            } else {
+                // Redireciona se não estiver logado
+                showToast("Faça login para acessar o painel.", "error");
+                setTimeout(() => { window.location.href = "../pages/cadastro.html"; }, 1500);
+            }
+        });
+
+        // --- 2. UPLOAD DE FOTO DE PERFIL ---
+        document.getElementById('avatar-upload').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            // Opcional: checar tamanho do arquivo para evitar travamentos
+            if (file.size > 2 * 1024 * 1024) { // 2MB
+                showToast("A imagem deve ter no máximo 2MB.", "error");
+                return;
+            }
+            
+            const leitor = new FileReader();
+            leitor.readAsDataURL(file);
+            leitor.onload = async () => {
+                try {
+                    await set(ref(db, `usuarios/${usuarioAtual.uid}/fotoPerfil`), leitor.result);
+                    document.getElementById('avatar-img').src = leitor.result;
+                    showToast("Foto atualizada com sucesso! 🌿", "success");
+                } catch (error) {
+                    showToast("Erro ao atualizar foto: " + error.message, "error");
+                }
+            };
+        });
+
+        // --- 3. ATUALIZAR NOME ---
+        document.getElementById('form-dados').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!usuarioAtual) return;
+            
+            const novoNome = document.getElementById('input-nome').value;
+            const btn = e.target.querySelector('button');
+            btn.disabled = true;
+            btn.innerText = "Salvando...";
+            
+            try {
+                // Atualiza no Auth
+                await updateProfile(usuarioAtual, { displayName: novoNome });
+                // Atualiza no Database
+                await update(ref(db, `usuarios/${usuarioAtual.uid}`), { nome: novoNome });
+                
+                document.getElementById('display-name').innerText = novoNome;
+                document.getElementById('user-name').innerText = `Olá, ${novoNome}`;
+                showToast("Dados atualizados com sucesso!", "success");
+            } catch (error) {
+                showToast("Erro ao atualizar dados: " + error.message, "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Salvar Dados 🌿";
+            }
+        });
+
+        // --- 4. ATUALIZAR SENHA ---
+        document.getElementById('form-senha').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!usuarioAtual) return;
+            
+            const novaSenha = document.getElementById('input-senha').value;
+            const btn = e.target.querySelector('button');
+            btn.disabled = true;
+            btn.innerText = "Atualizando...";
+            
+            try {
+                await updatePassword(usuarioAtual, novaSenha);
+                showToast("Senha atualizada com sucesso! 🔒", "success");
+                e.target.reset();
+            } catch (error) {
+                if (error.code === 'auth/requires-recent-login') {
+                     showToast("Segurança: Faça login novamente para trocar a senha.", "error");
+                     setTimeout(() => { signOut(auth).then(()=> window.location.href="cadastro.html"); }, 2500);
+                } else {
+                     showToast("Erro ao atualizar senha: " + error.message, "error");
+                }
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Atualizar Senha 🔒";
+            }
+        });
+
+        // --- 5. ATUALIZAR ENDEREÇO & VIACEP ---
+        const cepInput = document.getElementById("input-cep");
+        
+        cepInput.addEventListener("input", (e) => {
+            let value = e.target.value.replace(/\D/g, "");
+            if (value.length > 5) {
+                value = value.substring(0, 5) + "-" + value.substring(5, 8);
+            }
+            e.target.value = value;
+        });
+
+        cepInput.addEventListener("blur", async () => {
+            const cepLimpo = cepInput.value.replace(/\D/g, "");
+            if (cepLimpo.length !== 8) return;
+            
+            const textoOriginal = cepInput.placeholder;
+            cepInput.placeholder = "Buscando...";
+            try {
+                const response = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
+                const dados = await response.json();
+                if (dados.erro) {
+                    showToast("CEP não encontrado.", "error");
+                    return;
+                }
+                document.getElementById("input-rua").value = dados.logradouro || "";
+                document.getElementById("input-cidade").value = dados.localidade + " - " + dados.uf || "";
+                document.getElementById("input-numero").focus();
+            } catch (error) {
+                showToast("Erro ao buscar CEP.", "error");
+            } finally {
+                cepInput.placeholder = textoOriginal;
+            }
+        });
+
+        document.getElementById('form-endereco').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!usuarioAtual) return;
+            
+            const dadosEntrega = {
+                cep: document.getElementById('input-cep').value.replace(/\D/g, ""),
+                cidade: document.getElementById('input-cidade').value,
+                rua: document.getElementById('input-rua').value,
+                numero: document.getElementById('input-numero').value
+            };
+            
+            const btn = e.target.querySelector('button');
+            btn.disabled = true;
+            btn.innerText = "Salvando...";
+            
+            try {
+                await update(ref(db, `usuarios/${usuarioAtual.uid}/endereco`), dadosEntrega);
+                showToast("Endereço salvo com sucesso! 🏠", "success");
+            } catch (error) {
+                showToast("Erro ao salvar endereço.", "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Salvar Endereço 🏠";
+            }
+        });
+
+    </script>
+    <script src="../js/components/chat-suporte.js"></script>
+</body>
+</html>

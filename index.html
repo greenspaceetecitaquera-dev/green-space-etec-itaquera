@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Space - Horta Urbana</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <a href="#inicio">
+                <img src="assets/IMG/logo-green-space.png" alt="Green Space">
+            </a>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#servicos">Produtos & Serviços</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><a href="pages/dashboard.html" id="dashboard-link" style="display: none;">Minha Horta</a></li>
+                <li><a href="pages/pedidos.html" id="pedidos-link" style="display: none;">Meus Pedidos</a></li>
+                <!-- botao do carrinho inferior direito -->
+                <div id="cart-floating-btn" onclick="window.toggleCart()">
+                    <span>🛒</span>
+                    <span id="cart-count">0</span>
+                </div>
+               <li><a href="admin/admin.html" id="admin-link" style="display: none;">Admin</a></li>
+            </ul>
+        </nav>
+            <!----------- PESQUISA --------->
+        <div id="container-busca" class="search-container hidden">
+            <div class="search-box">
+                <input type="text" id="input-busca" placeholder="Buscar em produtos..." autocomplete="off">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            </div>
+            <ul id="sugestoes-busca" class="search-suggestions"></ul>
+        </div>
+
+            <!-- //////////////////////////////////////// -->
+
+        
+
+        <div class="auth-buttons">
+            <a href="pages/cadastro.html" id="btn-login-auth" class="btn-login">Login/Cadastro</a>
+        
+            <div id="user-info" style="display: none; align-items: center; gap: 15px;">
+                <span id="user-name" style="color: #2e7d32; font-weight: 600;"></span>
+                <button id="btn-logout" style="background: none; border: 1px solid #ccc; cursor: pointer; padding: 5px 10px; border-radius: 5px;">Sair</button>
+            </div>
+        </div>
+
+        <!--------------------------- MENU HAMBÚRGUER------------------>
+        <button class="menu-hamburguer" id="menu-hamburguer" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </header>
+
+    <section id="inicio" class="hero-carousel">
+        <div class="slides">
+            <div class="slide active" style="background-image: url('assets/IMG/fundo1.jpg');"></div>
+            <div class="slide" style="background-image: url('assets/IMG/fundo2.jpg');"></div>
+            <div class="slide" style="background-image: url('assets/IMG/fundo3.jpg');"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1>Transforme seu espaço em um refúgio verde.</h1>
+            <p>Soluções completas para hortas urbanas em apartamentos e pequenos espaços.</p>
+            <a href="#servicos" class="btn-main">Ver Produtos</a>
+        </div>
+
+        <div class="custom-shape-divider-bottom-1711580000">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5,73.84-4.36,147.54,16.88,218.2,35.26,69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="#f4f7f4"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.94,9.41,104.5,20.1,69.24,22,137.71,30.35,209.1,13.9,68.4-15.79,137.13-57.57,209.89-63.9,68.23-5.93,135.64,13.6,191.35,37.05V0Z" opacity=".5" fill="#f4f7f4"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.41,78.51,34.23,158.22,46.16,243.68,12.06,21.22-8.47,43.87-18.17,67.33-25.26C1080.1,1.21,1156.3,1.35,1200,30.34V0Z" fill="#f4f7f4"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!----------------------------------- QUEM SOMOS NÓS ------------------------------------------------------ -->
+    <!------------------------------------ QUEM SOMOS NÓS ----------------------------------------------------------->
+    <section id="sobre" class="sobre-section">
+        <div class="sobre-container">
+    
+            <div class="sobre-top">
+                <div class="sobre-texto">
+                    <span class="sobre-label">Quem somos</span>
+                    <h2 class="sobre-titulo">Um projeto que nasceu da necessidade de cultivar em qualquer espaço.</h2>
+                    <p class="sobre-desc">O GreenSpace surgiu em 2025 como projeto de TCC com um objetivo simples: tornar a
+                        horta urbana acessível para quem mora em apartamento. Da ideia inicial até o app mobile, construímos
+                        uma plataforma completa de automação, monitoramento e venda de itens para hortas domésticas.</p>
+    
+                    <div class="sobre-valores">
+                        <div class="sobre-valor-item">
+                            <div class="sobre-valor-dot"></div>
+                            <div>
+                                <h4>Sustentabilidade no dia a dia</h4>
+                                <p>Cultivar em casa reduz desperdício, diminui a pegada de carbono e reconecta as pessoas
+                                    com o que comem.</p>
+                            </div>
+                        </div>
+                        <div class="sobre-valor-item">
+                            <div class="sobre-valor-dot"></div>
+                            <div>
+                                <h4>Tecnologia a serviço do verde</h4>
+                                <p>Automação de irrigação, sensores e visualização de dados — tudo para facilitar a rotina
+                                    de quem cultiva.</p>
+                            </div>
+                        </div>
+                        <div class="sobre-valor-item">
+                            <div class="sobre-valor-dot"></div>
+                            <div>
+                                <h4>Acessível para todos</h4>
+                                <p>Apartamento pequeno, varanda ou janela — qualquer espaço pode virar uma horta produtiva.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="sobre-lateral">
+                    <p class="sobre-tech-label">Tecnologias do projeto</p>
+                    <div class="sobre-tech-grid">
+                        <span class="sobre-tech-pill">HTML / CSS / JS</span>
+                        <span class="sobre-tech-pill">Firebase Auth</span>
+                        <span class="sobre-tech-pill">Realtime Database</span>
+                        <span class="sobre-tech-pill">React Native</span>
+                        <span class="sobre-tech-pill">EmailJS</span>
+                        <span class="sobre-tech-pill">App Mobile</span>
+                    </div>
+    
+                    <div class="sobre-timeline">
+                        <div class="tl-item">
+                            <div class="tl-dot"></div>
+                            <div class="tl-content">
+                                <span class="tl-data">1º Semestre 2025</span>
+                                <p><strong>Ideia e planejamento</strong> — definição do problema, pesquisa de mercado e
+                                    escolha das tecnologias.</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-dot"></div>
+                            <div class="tl-content">
+                                <span class="tl-data">Meados de 2025</span>
+                                <p><strong>Desenvolvimento do site</strong> — vitrine de produtos, sistema de login,
+                                    carrinho e painel admin integrados ao Firebase.</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-dot"></div>
+                            <div class="tl-content">
+                                <span class="tl-data">2º Semestre 2025</span>
+                                <p><strong>App mobile</strong> — aplicativo em React Native com monitoramento da horta,
+                                    dicas e visualização de dados dos sensores.</p>
+                            </div>
+                        </div>
+                        <div class="tl-item">
+                            <div class="tl-dot"></div>
+                            <div class="tl-content">
+                                <span class="tl-data">2026</span>
+                                <p><strong>Apresentação do TCC</strong> — projeto completo entregue com site, app e
+                                    documentação técnica.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="equipe-wrap">
+                <div class="equipe-esquerda">
+                    <div class="equipe-badge">⭐ A equipe</div>
+                    <h3 class="equipe-titulo">As pessoas por trás do GreenSpace</h3>
+                    <p class="equipe-sub">Sete estudantes, um projeto, uma missão.</p>
+                    <div class="equipe-dots" id="equipe-dots"></div>
+                </div>
+            
+                <div class="equipe-direita">
+                    <div class="equipe-cards-wrap" id="equipe-cards">
+            
+                        <div class="equipe-card">
+                            <div class="equipe-topo">
+                                <div class="equipe-foto-wrap">
+                                    <img src="assets/IMG/integranteRenan.png" alt="Renan Popp" class="equipe-foto">
+                                    <div class="equipe-foto-fallback">RP</div>
+                                </div>
+                                <p class="equipe-desc">
+                                    <br><br><br>Desenvolvedor Web, UI/UX e Banco de Dados 
+                                </p>
+                            </div>
+                            <hr class="equipe-linha">
+                            <div class="equipe-membro-info">
+                                <strong>Renan Popp</strong>
+                                <span>Desenvolvedor — GreenSpace 2025</span>
+                            </div>
+                        </div>
+            
+                        <div class="equipe-card">
+                            <div class="equipe-topo">
+                                <div class="equipe-foto-wrap">
+                                    <img src="assets/IMG/logo-green-space.png" alt="Pedro Henrique" class="equipe-foto">
+                                    <div class="equipe-foto-fallback">PH</div>
+                                </div>
+                                <p class="equipe-desc">
+                                    Texto aqui...
+                                </p>
+                            </div>
+                            <hr class="equipe-linha">
+                            <div class="equipe-membro-info">
+                                <strong>Pedro Henrique</strong>
+                                <span>Desenvolvedor — GreenSpace 2025</span>
+                            </div>
+                        </div>
+            
+                        <div class="equipe-card">
+                            <div class="equipe-topo">
+                                <div class="equipe-foto-wrap">
+                                    <img src="assets/IMG/logo-green-space.png" alt="Leonardo Andrew" class="equipe-foto">
+                                    <div class="equipe-foto-fallback">LA</div>
+                                </div>
+                                <p class="equipe-desc">
+                                    Texto aqui...
+                                </p>
+                            </div>
+                            <hr class="equipe-linha">
+                            <div class="equipe-membro-info">
+                                <strong>Leonardo Andrew</strong>
+                                <span>Desenvolvedor — GreenSpace 2025</span>
+                            </div>
+                        </div>
+            
+                        <div class="equipe-card">
+                            <div class="equipe-topo">
+                                <div class="equipe-foto-wrap">
+                                    <img src="assets/IMG/logo-green-space.png" alt="Leonardo Gabriel Bonato" class="equipe-foto">
+                                    <div class="equipe-foto-fallback">LG</div>
+                                </div>
+                                <p class="equipe-desc">
+                                    Texto aqui...
+                                </p>
+                            </div>
+                            <hr class="equipe-linha">
+                            <div class="equipe-membro-info">
+                                <strong>Leonardo Gabriel Bonato</strong>
+                                <span>Desenvolvedor — GreenSpace 2025</span>
+                            </div>
+                        </div>
+            
+                        <div class="equipe-card">
+                            <div class="equipe-topo">
+                                <div class="equipe-foto-wrap">
+                                    <img src="assets/IMG/logo-green-space.png" alt="Pedro Augusto Vieira" class="equipe-foto">
+                                    <div class="equipe-foto-fallback">PA</div>
+                                </div>
+                                <p class="equipe-desc">
+                                    Texto aqui...
+                                </p>
+                            </div>
+                            <hr class="equipe-linha">
+                            <div class="equipe-membro-info">
+                                <strong>Pedro Augusto Vieira</strong>
+                                <span>Desenvolvedor — GreenSpace 2025</span>
+                            </div>
+                        </div>
+            
+                        <div class="equipe-card">
+                            <div class="equipe-topo">
+                                <div class="equipe-foto-wrap">
+                                    <img src="assets/IMG/logo-green-space.png" alt="Erick Marques Alfredo" class="equipe-foto">
+                                    <div class="equipe-foto-fallback">EM</div>
+                                </div>
+                                <p class="equipe-desc">
+                                    Texto aqui...
+                                </p>
+                            </div>
+                            <hr class="equipe-linha">
+                            <div class="equipe-membro-info">
+                                <strong>Erick Marques Alfredo</strong>
+                                <span>Desenvolvedor — GreenSpace 2025</span>
+                            </div>
+                        </div>
+            
+                        <div class="equipe-card">
+                            <div class="equipe-topo">
+                                <div class="equipe-foto-wrap">
+                                    <img src="assets/IMG/logo-green-space.png" alt="João Vitor Rosa" class="equipe-foto">
+                                    <div class="equipe-foto-fallback">JR</div>
+                                </div>
+                                <p class="equipe-desc">
+                                    Texto aqui...
+                                </p>
+                            </div>
+                            <hr class="equipe-linha">
+                            <div class="equipe-membro-info">
+                                <strong>João Vitor Rosa</strong>
+                                <span>Desenvolvedor — GreenSpace 2025</span>
+                            </div>
+                        </div>
+            
+                    </div>
+            
+                    <div class="equipe-deco equipe-deco-top"></div>
+                    <div class="equipe-deco equipe-deco-bot"></div>
+                </div>
+            </div>
+    
+        </div>
+    </section>
+    <!------------------------------------------ FIM DO QUEM SOMOS NÓS ----------------------------------------------------------------->
+    <!------------------------------------------- FIM DO QUEM SOMOS NÓS ------------------------------------------------------------------->
+
+    <section id="servicos" class="products">
+    <div class="container">
+        <span class="subtitle">Nossa Vitrine</span>
+        <h2 class="section-title">Soluções para sua Horta</h2>
+        
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterProducts('todos')">Todos</button>
+            <button class="filter-btn" onclick="filterProducts('automacao')">Automação</button>
+            <button class="filter-btn" onclick="filterProducts('acessorios')">Acessórios</button>
+            <button class="filter-btn" onclick="filterProducts('manuais')">Manuais</button>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+            <p style="text-align: center; grid-column: 1/-1;">Carregando Soluções...</p>
+        </div>
+    </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos" class="testimonials-section">
+        <div class="container">
+            <div class="testimonials-header">
+                <span class="subtitle">Depoimentos</span>
+                <h2 class="section-title">O que nossos clientes dizem</h2>
+                <p>Veja como a Green Space transformou o espaço de quem já cultiva com a gente.</p>
+            </div>
+    
+            <div class="testimonials-track-wrapper">
+                <div class="testimonials-track" id="testimonials-track">
+                    <!-- coluna 1 -->
+                    <div class="testimonials-col">
+                        <div class="testimonial-card">
+                            <p>"Minha varanda virou uma horta de verdade! Os kits são completos e o suporte foi incrível
+                                durante toda a montagem."</p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ana Paula">
+                                <div>
+                                    <strong>Ana Paula Silva</strong>
+                                    <span>São Paulo, SP</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <p>"Nunca imaginei cultivar tomates no apartamento. O sistema de irrigação automática é
+                                fantástico, economizo tempo e água."</p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Carlos">
+                                <div>
+                                    <strong>Carlos Mendes</strong>
+                                    <span>Rio de Janeiro, RJ</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <p>"Os temperos frescos mudaram completamente minha cozinha. Manjericão, cebolinha e hortelã
+                                todo dia!"</p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Fernanda">
+                                <div>
+                                    <strong>Fernanda Costa</strong>
+                                    <span>Curitiba, PR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+    
+                    <!-- coluna 2 -->
+                    <div class="testimonials-col col-offset">
+                        <div class="testimonial-card">
+                            <p>"Produto de altíssima qualidade. Os vasos modulares cabem perfeitamente na minha janela e
+                                deixaram o ambiente muito mais bonito."</p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="Ricardo">
+                                <div>
+                                    <strong>Ricardo Alves</strong>
+                                    <span>Belo Horizonte, MG</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <p>"Meus filhos adoraram plantar junto comigo. A Green Space tornou a experiência educativa e
+                                divertida para toda a família."</p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="Mariana">
+                                <div>
+                                    <strong>Mariana Rocha</strong>
+                                    <span>Campinas, SP</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <p>"Entrega rápida, embalagem caprichada e as mudas chegaram perfeitas. Já fiz meu segundo
+                                pedido!"</p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/men/55.jpg" alt="Paulo">
+                                <div>
+                                    <strong>Paulo Henrique</strong>
+                                    <span>Porto Alegre, RS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+    
+                    <!-- coluna 3 -->
+                    <div class="testimonials-col">
+                        <div class="testimonial-card">
+                            <p>"O sensor de umidade é preciso demais. Minha horta nunca esteve tão saudável, mesmo quando
+                                viajo por dias."</p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Juliana">
+                                <div>
+                                    <strong>Juliana Ferreira</strong>
+                                    <span>Brasília, DF</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <p>"Recomendo demais para quem mora em apartamento e quer se reconectar com a natureza. Vale
+                                cada centavo!"</p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/men/71.jpg" alt="Diego">
+                                <div>
+                                    <strong>Diego Souza</strong>
+                                    <span>Salvador, BA</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <p>"Comprei o kit completo e não me arrependo. Suporte excelente, produto de qualidade e entrega
+                                dentro do prazo."</p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/women/57.jpg" alt="Camila">
+                                <div>
+                                    <strong>Camila Nunes</strong>
+                                    <span>Florianópolis, SC</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FIM DEPOIMENTOS -->
+    <!--FIM DEPOIMENTOS  -->
+
+
+    <section id="contato" class="contact-premium">
+        <div class="container contact-wrapper">
+            <div class="contact-left">
+                <span class="subtitle">Canais de Atendimento</span>
+                <h2>Vamos cultivar essa conversa?</h2>
+                <p>Dúvidas sobre seu pedido ou ajuda para escolher o sistema ideal? Nossa equipe está pronta para ajudar.
+                </p>
+    
+                <div class="info-cards">
+                    <div class="info-card-item">
+                        <div class="info-icon">📍</div>
+                        <div>
+                            <h4>Sede Green Space</h4>
+                            <p>R. Virgínia Ferni, 400 - Itaquera, SP</p>
+                        </div>
+                    </div>
+    
+                    <div class="mapa-container">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.854619472658!2d-46.43859602381283!3d-23.53775196070624!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce6691456d68b3%3A0x6b447668612ca728!2sR.%20Virg%C3%ADnia%20Ferni%2C%20400%20-%20Ituira%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2008253-000!5e0!3m2!1spt-BR!2sbr!4v1714250000000!5m2!1spt-BR!2sbr"
+                            width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+    
+                    <div class="info-group-row">
+                        <div class="info-card-item">
+                            <div class="info-icon">📞</div>
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p>(11) 98765-4321</p>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="info-card-item">
+                            <div class="info-icon">✉️</div>
+                            <div>
+                                <h4>E-mail</h4>
+                                <p>contato@greenspace.com.br</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="contact-right">
+                <div class="contact-form-container">
+                    <form class="modern-form">
+                        <div class="form-group">
+                            <label>Nome Completo</label>
+                            <input type="text" placeholder="Como podemos te chamar?" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Seu melhor E-mail</label>
+                            <input type="email" placeholder="exemplo@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Assunto</label>
+                            <select>
+                                <option>Dúvida sobre Produto</option>
+                                <option>Suporte Técnico</option>
+                                <option>Outros</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Sua Mensagem</label>
+                            <textarea placeholder="Conte-nos como podemos ajudar..." rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn-send">Enviar Mensagem 🌿</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="assets/IMG/logo-green-space.png" alt="Green Space Logo" class="footer-logo">
+                <p>Transformando pequenos espaços em grandes refúgios verdes. Sua horta urbana a um clique de distância.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+    
+            <div class="footer-links">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Quem Somos</a></li>
+                    <li><a href="#servicos">Nossa Vitrine</a></li>
+                    <li><a href="#contato">Fale Conosco</a></li>
+                </ul>
+            </div>
+    
+            <div class="footer-links">
+                <h4>Suporte</h4>
+                <ul>
+                    <li><a href="pages/pedidos.html">Meus Pedidos</a></li>
+                    <li><a href="#">Dúvidas Frequentes (FAQ)</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                </ul>
+            </div>
+    
+            <div class="footer-contact">
+                <h4>Contato</h4>
+                <p><i class="fa-solid fa-envelope"></i> contato@greenspace.com.br</p>
+                <p><i class="fa-solid fa-whatsapp"></i> (11) 98765-4321</p>
+                <p><i class="fa-solid fa-location-dot"></i>R. Virgínia Ferni, 400 - Itaquera, SP</p>
+            </div>
+        </div>
+    
+        <div class="footer-bottom">
+            <p>&copy; 2026 Green Space - Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+             <div class="cart-header">
+                <h3>Seu Carrinho</h3>
+                <button class="close-cart">✕</button>
+            </div>
+
+        <div id="cart-items" class="cart-items">
+            <p class="empty-msg">Seu carrinho está vazio.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="total-price">R$ 0,00</span>
+            </div>
+            <button id="btn-clear-cart" class="btn-clear">Limpar Carrinho 🗑️</button>
+            
+            <button class="btn-checkout">Finalizar Compra</button>
+        </div>
+    </div>
+    <div id="cart-overlay" onclick="toggleCart()"></div>
+
+    <script type="module" src="js/app.js"></script>
+    <script src="js/components/chat-suporte.js"></script>
+</body>
+</html>
