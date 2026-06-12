@@ -1,0 +1,543 @@
+/* ============================================================
+   PAINEL ADMINISTRATIVO - GREEN SPACE
+   ============================================================ */
+
+/* Fundo da página para dar contraste ao formulário */
+.admin-container {
+    margin: 190px auto 40px; /* auto nas laterais para centralizar */
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    max-width: 450px;
+    width: 90%;
+    border-top: 8px solid #2e7d32;
+}
+.admin-container h2 {
+    color: #2e7d32;
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+/* Estilização do Formulário */
+#form-add-produto {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Estilo para Inputs e Selects */
+#form-add-produto input, 
+#form-add-produto select {
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+/* Efeito de foco profissional */
+#form-add-produto input:focus, 
+#form-add-produto select:focus {
+    border-color: #2e7d32;
+    outline: none;
+    box-shadow: 0 0 8px rgba(46, 125, 50, 0.2);
+}
+
+/* Botão de Cadastro */
+#form-add-produto button {
+    background-color: #2e7d32;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-top: 10px;
+}
+
+#form-add-produto button:hover {
+    background-color: #1b5e20;
+    transform: translateY(-2px);
+}
+
+#form-add-produto button:active {
+    transform: translateY(0);
+}
+
+/* Responsividade para celulares */
+@media (max-width: 480px) {
+    .admin-container {
+        padding: 25px;
+    }
+    
+    .admin-container h2 {
+        font-size: 1.2rem;
+    }
+}
+
+
+/* ============================================================
+   LISTA DE PRODUTOS ESTILO VITRINE (ADMIN)
+   ============================================================ */
+
+.admin-subtitle {
+    margin: 40px 0 20px;
+    color: #2e7d32;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Container que segura os cards - igual ao seu product-grid */
+.lista-produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* O Card do Produto - Cópia do estilo da sua index */
+.produto-card-admin {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.produto-card-admin:hover {
+    transform: translateY(-5px);
+}
+
+/* Imagem do Produto */
+.produto-card-admin img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Conteúdo do Texto */
+.produto-card-body {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.produto-card-body h4 {
+    margin: 0 0 10px;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.produto-card-body p {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+/* Rodapé do Card (Preço + Botão) */
+.produto-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.produto-card-footer .preco {
+    color: #2e7d32;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+/* Botão Excluir (Estilizado como o seu botão "Adicionar") */
+.btn-excluir-card {
+    background-color: #d16565; /* Verde claro igual ao seu print */
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.3s;
+}
+
+.btn-excluir-card:hover {
+    background-color: #d32f2f; /* Fica vermelho ao passar o mouse para indicar exclusão */
+}
+
+/* Grid de listagem igual à vitrine */
+#lista-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 5%;
+}
+
+/* Botão excluir no estilo do site */
+.btn-excluir {
+    background: #c0392b;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-excluir:hover {
+    background: #96281b;
+    transform: scale(1.05);
+}
+
+/* Título da seção de listagem */
+.admin-subtitle {
+    text-align: center;
+    color: var(--verde-principal);
+    font-size: 1.8rem;
+    margin: 40px 0 0;
+}
+
+/* BOTÃO EDITAR */
+.btn-editar-card {
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.3s;
+}
+
+.btn-editar-card:hover {
+    background-color: #1b5e20;
+}
+
+
+/* =============================================
+   PAINEL DE EDIÇÃO
+   ============================================= */
+   #edit-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1998;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#edit-overlay.aberto {
+    display: block;
+    opacity: 1;
+}
+
+#edit-panel {
+    position: fixed;
+    bottom: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 520px;
+    background: white;
+    border-radius: 24px 24px 0 0;
+    z-index: 1999;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.15);
+    transition: bottom 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#edit-panel.aberto {
+    bottom: 0;
+}
+
+.edit-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 1;
+}
+
+.edit-panel-header h3 {
+    color: #2e7d32;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.edit-panel-header button {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: #888;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.edit-panel-header button:hover {
+    background: #f4f4f4;
+    color: #333;
+}
+
+.edit-panel-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-panel-body label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #2e7d32;
+    margin-top: 8px;
+}
+
+.edit-panel-body input,
+.edit-panel-body select,
+.edit-panel-body textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.edit-panel-body input:focus,
+.edit-panel-body select:focus,
+.edit-panel-body textarea:focus {
+    border-color: #2e7d32;
+    outline: none;
+    box-shadow: 0 0 8px rgba(46, 125, 50, 0.2);
+}
+
+.edit-btn-salvar {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.edit-btn-salvar:hover {
+    background: #1b5e20;
+    transform: translateY(-2px);
+}
+/* =============================================
+   FIM PAINEL DE EDIÇÃO
+   ============================================= */
+
+
+/* =============================================
+   SEÇÃO DE MENSAGENS
+   ============================================= */
+.mensagens-section {
+    max-width: 900px;
+    margin: 0 auto 80px;
+    padding: 0 5%;
+}
+
+.mensagens-filtros {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.msg-filtro-btn {
+    padding: 8px 22px;
+    border: 1.5px solid #d4e8c2;
+    background: white;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #2e7d32;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.msg-filtro-btn.ativo,
+.msg-filtro-btn:hover {
+    background: #2e7d32;
+    color: white;
+    border-color: #2e7d32;
+}
+
+/* Card de mensagem */
+.msg-card {
+    background: white;
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 16px;
+    border-left: 4px solid #8bc34a;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: 0.2s;
+    position: relative;
+}
+
+.msg-card.nao-lida {
+    border-left-color: #2e7d32;
+    background: #f9fff9;
+}
+
+.msg-card.nao-lida::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #2e7d32;
+}
+
+.msg-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(45,90,39,0.10);
+}
+
+.msg-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.msg-header-esquerda h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #222;
+    margin: 0 0 3px;
+}
+
+.msg-header-esquerda span {
+    font-size: 0.82rem;
+    color: #888;
+}
+
+.msg-assunto {
+    display: inline-block;
+    background: #e8f5e0;
+    color: #2e7d32;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.msg-texto {
+    font-size: 0.92rem;
+    color: #555;
+    line-height: 1.6;
+    margin: 12px 0 16px;
+    padding: 12px 16px;
+    background: #f4f7f4;
+    border-radius: 8px;
+}
+
+.msg-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.msg-data {
+    font-size: 0.78rem;
+    color: #aaa;
+}
+
+.msg-acoes {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-msg-lida {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    border: 1.5px solid #2e7d32;
+    background: white;
+    color: #2e7d32;
+    transition: 0.2s;
+}
+
+.btn-msg-lida:hover {
+    background: #2e7d32;
+    color: white;
+}
+
+.btn-msg-excluir {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    border: 1.5px solid #d16565;
+    background: white;
+    color: #d16565;
+    transition: 0.2s;
+}
+
+.btn-msg-excluir:hover {
+    background: #d16565;
+    color: white;
+}
+
+.msg-vazia {
+    text-align: center;
+    color: #aaa;
+    padding: 40px 0;
+    font-size: 0.95rem;
+}
+/* =============================================
+   FIM SEÇÃO DE MENSAGENS
+   ============================================= */
+
